@@ -1,7 +1,6 @@
 "use client"
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
@@ -9,26 +8,62 @@ import { Separator } from "@/components/ui/separator";
 import { FcGoogle } from "react-icons/fc";
 import { AuthRegistryPanel } from "@/components/shared/auth-registery-panel";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { signInCollegeSchema, signInCollegeTypes } from "../schemas/signin-college";
+import { signInSchema } from "../schemas/signin";
+import type { ISignInData } from "../schemas/signin";
 import { useForm } from "react-hook-form";
+// import InputField from "../_components/InputField";
+import InputField from "./_components/InputField";
 
 export default function SignInPage() {
 
-  const {register,trigger,formState,handleSubmit} =useForm<signInCollegeTypes>({mode:"all",resolver:zodResolver(signInCollegeSchema),defaultValues:{
-    collegeEmail:"",
-    password_hash:""
-  }})
-
+  // const {register,trigger,formState,handleSubmit} =useForm<signInCollegeTypes>({mode:"all",resolver:zodResolver(signInCollegeSchema),defaultValues:{
+  //   collegeEmail:"",
+  //   password_hash:""
+  // }})
+const { handleSubmit, register, formState } = useForm<ISignInData>({
+  mode: "all",
+  resolver: zodResolver(signInSchema),
+  defaultValues: {
+    email: "",
+    password: "",
+  },
+});
   const errors=formState.errors;
 
-  const isValid=async()=>{
-    const isValid=await trigger(["collegeEmail","password_hash"]);
-    if (!isValid) return;
-  }
+  // const isValid=async()=>{
+  //   const isValid=await trigger(["collegeEmail","password_hash"]);
+  //   if (!isValid) return;
+  // }
 
-  const onSubmit=(data:signInCollegeTypes)=>{
-    console.log(data);
-  }
+  const onSubmit = async (data: ISignInData) => {
+    try {
+      console.log("Api hit successfully");
+      const response = await fetch(
+        "http://localhost:5000/api/v1/auth/sign-in",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        },
+      );
+      const jsonData = await response.json();
+      console.log(jsonData,'rana d');
+      if (!jsonData.success) {
+        console.log(jsonData.message);
+      }
+
+      if (!jsonData.access_token) {
+        console.log(jsonData.message);
+      }
+
+      const token = jsonData.access_token;
+      localStorage.setItem("token", token);
+    } catch (error) {
+      console.log(error,"error");
+    }
+  };
 
   return (
     <div className="flex min-h-screen">
@@ -61,34 +96,36 @@ export default function SignInPage() {
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="email">College email</Label>
-              <Input
+              <InputField
                 id="email"
                 type="email"
                 placeholder="you@college.edu"
-                autoComplete="email"
-                {...register("collegeEmail")}
+                name="email"
+                register={register}
+                errors={errors}
               />
-              {errors.collegeEmail && (
+              {/* {errors.collegeEmail && (
                 <p className="text-red-600 text-sm">
                   {errors.collegeEmail.message}
                 </p>
-              )}
+              )} */}
             </div>
 
             <div className="space-y-1.5">
               <Label htmlFor="password">Password</Label>
-              <Input
+              <InputField
                 id="password"
                 type="password"
-                placeholder="**********"
-                autoComplete="current-password"
-                {...register("password_hash")}
+                placeholder="*********"
+                name="password"
+                register={register}
+                errors={errors}
               />
-              {errors.password_hash && (
+              {/* {errors.password_hash && (
                 <p className="text-red-600 text-sm">
                   {errors.password_hash.message}
                 </p>
-              )}
+              )} */}
             </div>
 
             <div className="flex items-center justify-end">
@@ -113,10 +150,10 @@ export default function SignInPage() {
             <Button
               type="submit"
               size="lg"
-              onClick={isValid}
+              // onClick={isValid}
               className="w-full text-primary-foreground"
             >
-              <Link href="">signIn</Link>
+              <Link href="/about">signIn</Link>
               {/* <Link href="/about">about</Link> */}
             </Button>
           </form>

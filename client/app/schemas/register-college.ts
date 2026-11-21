@@ -7,18 +7,18 @@ const logoSchema=z.instanceof(File,{message:"File is required"}).refine((file) =
 const idProofSchema=z.instanceof(File,{message:"File is required"}).refine((file)=>file.size <= MAX_FILE_SIZE,{message:"Max file size is 5MB"}).refine((file)=>["application/pdf","application/msword","image/png","image/jpeg","image/jpeg"].includes(file.type),{message:"File type must be PDF, Word, PNG, or JPEG"});
 
 export const registerCollegeSchema=z.object({
-    collegeName:z.string().min(3,{message:"College Name is required"}).min(3,{message:"College name is too sort"}),
-    collegeEmail:z.string().email({message:"Invalid email"}),
-    website:z.string().url({message:"Website is Invalid"}),
-    phone:z.string().min(1,{message:"Phone is required"}).min(10,{message:"Phone is too sort"}),
-    address:z.string().min(1,{message:"Address is required"}).min(10,{message:"Address is too sort"}),
-    city:z.string().min(1,{message:"City is required"}).min(2,{message:"city is too sort"}),
-    state:z.string().min(1,{message:"State is required"}).min(2,{message:"State is too sort"}),
+    collegeName:z.string().trim().min(3,{message:"College Name is required"}).min(3,{message:"College name is too sort"}),
+    collegeEmail:z.string().trim().email({message:"Invalid email"}),
+    website:z.string().trim().url({message:"Website is Invalid"}),
+    phone:z.string().trim().min(1,{message:"Phone is required"}).min(10,{message:"Phone is too sort"}),
+    address:z.string().trim().min(1,{message:"Address is required"}).min(10,{message:"Address is too sort"}),
+    city:z.string().trim().min(1,{message:"City is required"}).min(2,{message:"city is too sort"}),
+    state:z.string().trim().min(1,{message:"State is required"}).min(2,{message:"State is too sort"}),
 
-    ownerName:z.string().min(1,{message:"Owner name is required"}).min(3,{message:"Owner name is too sort"}),
-    ownerEmail:z.string().email({message:"Invalid email"}),
-    password:z.string().min(1,{message:"Password is required"}).min(8,{message:"Password is too sort"}),
-    confirmPassword:z.string().min(1,{message:"Password is required"}),
+    ownerName:z.string().trim().min(1,{message:"Owner name is required"}).min(3,{message:"Owner name is too sort"}),
+    ownerEmail:z.string().trim().email({message:"Invalid email"}),
+    password:z.string().trim().min(1,{message:"Password is required"}).min(8,{message:"Password is too sort"}),
+    confirmPassword:z.string().trim().min(1,{message:"Password is required"}),
 
     collegeLogo:logoSchema,
     collegeIDProof:idProofSchema
