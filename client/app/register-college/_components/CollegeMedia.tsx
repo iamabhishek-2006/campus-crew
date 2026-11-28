@@ -1,9 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { ArrowLeft, ArrowRight, File, UploadCloud, X } from 'lucide-react';
 import React, { useRef } from 'react'
-import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormSetValue, UseFormTrigger } from 'react-hook-form';
-import { registerCollegeTypes } from '../schemas/register-college';
+import { FieldErrors, UseFormGetValues, UseFormSetValue, UseFormTrigger } from 'react-hook-form';
 import Image from 'next/image';
+import { registerCollegeTypes } from '@/app/schemas/register-college';
 
 
 const CollegeMedia = ({trigger,setValue,getValues,errors,next,back}:{trigger:UseFormTrigger<registerCollegeTypes>,setValue:UseFormSetValue<registerCollegeTypes>,getValues:UseFormGetValues<registerCollegeTypes>,errors:FieldErrors<registerCollegeTypes>,next:()=>void;back:()=>void}) => {

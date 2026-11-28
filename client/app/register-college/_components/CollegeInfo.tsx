@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { registerCollegeTypes } from "../schemas/register-college";
 import { FieldErrors, UseFormRegister, UseFormTrigger } from "react-hook-form";
 import InputField from "./InputField";
+import { registerCollegeTypes } from "@/app/schemas/register-college";
 
 const CollegeInfo=({register,trigger,errors,next}:{register:UseFormRegister<registerCollegeTypes>;trigger:UseFormTrigger<registerCollegeTypes>;errors:FieldErrors<registerCollegeTypes>;next:()=>void})=>{
 

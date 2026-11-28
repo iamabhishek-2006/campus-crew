@@ -2,17 +2,19 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {  PartyPopper } from "lucide-react";
+import { PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { AuthRegistryPanel } from "@/components/shared/auth-registery-panel";
 import { StepIndicator } from "@/components/shared/step-indicator";
-import {useForm} from "react-hook-form"
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { registerCollegeSchema, registerCollegeTypes } from "../schemas/register-college";
-import CollegeInfo from "../_components/CollegeInfo";
-import OwnerDetails from "../_components/OwnerDetails";
-import CollegeMedia from "../_components/CollegeMedia";
+import { registerCollegeSchema, registerCollegeTypes} from "../schemas/register-college";
+import OwnerDetails from "./_components/OwnerDetails";
+import CollegeInfo from "./_components/CollegeInfo";
+import CollegeMedia from "./_components/CollegeMedia";
+import { toast } from "@/components/ui/toast";
+import { useRouter } from "next/navigation";
 
 const steps = [
   { label: "College" },
@@ -22,12 +24,13 @@ const steps = [
 ];
 
 export default function RegisterCollegePage() {
+  const router = useRouter();
   const [step, setStep] = useState(1);
-  
+
   const next = () => setStep((s) => Math.min(s + 1, 4));
   const back = () => setStep((s) => Math.max(s - 1, 1));
 
-  const { handleSubmit, register, formState, setValue, getValues, trigger } =
+  const { handleSubmit, register, formState, setValue,setError, getValues, trigger } =
     useForm<registerCollegeTypes>({
       mode: "all",
       resolver: zodResolver(registerCollegeSchema),
@@ -35,7 +38,7 @@ export default function RegisterCollegePage() {
         // collegeName: "MIT",
         // collegeEmail: "admin@mit.edu",
         // website: "https://mit.edu",
-        // phone: "123-456-7890",
+        // phone: "1234567890",
         // address: "123 Campus Drive",
         // city: "Austin",
         // state: "Texas",
@@ -59,9 +62,9 @@ export default function RegisterCollegePage() {
       },
     });
 
-  const errors=formState.errors
+  const errors = formState.errors;
 
-  const onSubmit=async(data:registerCollegeTypes)=>{
+  const onSubmit = async (data: registerCollegeTypes) => {
     const formData = new FormData();
 
     formData.append("collegeName", data.collegeName);
@@ -78,15 +81,50 @@ export default function RegisterCollegePage() {
     formData.append("collegeLogo", data.collegeLogo);
     formData.append("collegeIDProof", data.collegeIDProof);
 
-    // const response = await fetch("/api/register-college", {
-    //   method: "POST",
-    //   body: formData,
-    // });
+   try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/auth/register-college`,
+      {
+        method: "POST",
+        body: formData,
+      },
+    );
 
-    // const json = await response.json();
+    const json = await response.json();
 
-    // console.log(json);
-  }
+    if (!json.success) {
+      if (json.errors && Object.entries(json.errors)[0]) {
+        const [field, message] = Object.entries(json.errors)[0];
+
+        toast.add({
+          type: "error",
+          title: field,
+          description: (message as string) || "Someting went wrong!",
+        });
+        return;
+      }
+
+      toast.add({
+        type: "error",
+        description: json.message || "Someting went wrong!",
+      });
+      return;
+    }
+
+    toast.add({
+      type: "success",
+      title: json.message || "College register successfully!",
+      description: "Use your email & password for singin",
+    });
+    router.push("/signin");
+   } catch (error) {
+     console.log(error);
+     toast.add({
+       type: "error",
+       description: "Someting went wrong!",
+     });
+   }
+  };
 
   return (
     <div className="flex min-h-screen">
@@ -109,11 +147,37 @@ export default function RegisterCollegePage() {
             </div>
           )}
 
-          {step === 1 && <CollegeInfo  register={register} trigger={trigger} errors={errors} next={next}/>}
+          {step === 1 && (
+            <CollegeInfo
+              register={register}
+              trigger={trigger}
+              errors={errors}
+              next={next}
+            />
+          )}
 
-          {step === 2 && <OwnerDetails register={register} trigger={trigger} errors={errors} next={next} back={back}/>}
+          {step === 2 && (
+            <OwnerDetails
+              setError={setError}
+              getValues={getValues}
+              register={register}
+              trigger={trigger}
+              errors={errors}
+              next={next}
+              back={back}
+            />
+          )}
 
-          {step === 3 && <CollegeMedia trigger={trigger} setValue={setValue} getValues={getValues} errors={errors} next={handleSubmit(next)} back={back}/>}
+          {step === 3 && (
+            <CollegeMedia
+              trigger={trigger}
+              setValue={setValue}
+              getValues={getValues}
+              errors={errors}
+              next={handleSubmit(next)}
+              back={back}
+            />
+          )}
 
           {step === 4 && (
             <section className="flex flex-col items-center text-center space-y-6 py-10 animate-fade-up">
@@ -150,8 +214,3 @@ export default function RegisterCollegePage() {
     </div>
   );
 }
-
-
-
-
-

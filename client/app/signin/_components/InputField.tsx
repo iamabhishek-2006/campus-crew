@@ -9,7 +9,7 @@ const InputField = ({ id, register, name, errors, placeholder, type = "text"}: {
   register: UseFormRegister<ISignInData>;
   name: keyof ISignInData;
   errors: FieldErrors<ISignInData>;
-  placeholder: string;
+  placeholder?: string;
   type: string;
 }) => {
   const [open, setOpen] = useState(false);

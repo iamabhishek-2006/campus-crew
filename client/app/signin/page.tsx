@@ -13,9 +13,12 @@ import type { ISignInData } from "../schemas/signin";
 import { useForm } from "react-hook-form";
 // import InputField from "../_components/InputField";
 import InputField from "./_components/InputField";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "@/components/ui/toast";
 
 export default function SignInPage() {
-
+const router = useRouter();
+const params = useSearchParams();
   // const {register,trigger,formState,handleSubmit} =useForm<signInCollegeTypes>({mode:"all",resolver:zodResolver(signInCollegeSchema),defaultValues:{
   //   collegeEmail:"",
   //   password_hash:""
@@ -49,19 +52,30 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
         },
       );
       const jsonData = await response.json();
-      console.log(jsonData,'rana d');
-      if (!jsonData.success) {
-        console.log(jsonData.message);
-      }
 
-      if (!jsonData.access_token) {
-        console.log(jsonData.message);
+      if (!jsonData.success || !jsonData.data.access_token) {
+        toast.add({
+          type: "error",
+          description: jsonData.message || "Something went wrong!",
+        });
+        return;
       }
 
       const token = jsonData.access_token;
       localStorage.setItem("token", token);
+
+      toast.add({
+        type: "success",
+        description: jsonData.message,
+      });
+      router.replace(params.get("next") || "/dashboard");
+
     } catch (error) {
       console.log(error,"error");
+     toast.add({
+       type: "error",
+       description: "Something went wrong!",
+     });
     }
   };
 
