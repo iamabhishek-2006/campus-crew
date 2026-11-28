@@ -1,4 +1,7 @@
 from app.database.session import SessionLocal
+from typing import Annotated
+from sqlalchemy.orm import Session
+from fastapi import Depends
 
 def get_db():
     db=SessionLocal()
@@ -7,3 +10,5 @@ def get_db():
         yield db
     finally:
         db.close()
+
+DbSession=Annotated[Session,Depends(get_db)] 

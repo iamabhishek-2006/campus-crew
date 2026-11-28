@@ -1,7 +1,7 @@
 from app.models.base import Base
 import uuid
 from sqlalchemy.orm import Mapped ,mapped_column , relationship
-from sqlalchemy import Uuid , String,DateTime
+from sqlalchemy import Uuid , String,DateTime , UniqueConstraint
 from datetime import datetime,timezone
 from typing import TYPE_CHECKING
 
@@ -10,6 +10,11 @@ if TYPE_CHECKING:
 
 class College(Base):  
     __tablename__ = "colleges"
+
+    __table_args__=(
+       UniqueConstraint("email",name="uq_college_email"),
+       UniqueConstraint("slug",name="uq_college_slug")
+    )
 
     id:Mapped[uuid.UUID]=mapped_column(
         Uuid(as_uuid=True),
@@ -20,13 +25,23 @@ class College(Base):
         String(150),
         nullable=False
     )
-    slug:Mapped[str]=mapped_column(
-        String(150),
-        nullable=False)
+    slug:Mapped[str]=mapped_column( String(150),index=True, nullable=False)
 
-    website:Mapped[str]=mapped_column(String(150),nullable=False)
+    email:Mapped[str]=mapped_column(String(100),index=True,nullable=False)
 
-    logo:Mapped[str]=mapped_column(String,nullable=False)
+    website:Mapped[str]=mapped_column(String(150),nullable=True)
+
+    phone:Mapped[str]=mapped_column(String(15),nullable=True)
+
+    address:Mapped[str]=mapped_column(String(200),nullable=True)
+
+    city:Mapped[str]=mapped_column(String(30),nullable=True)
+
+    state:Mapped[str]=mapped_column(String(30),nullable=True)
+
+    ownerName:Mapped[str]=mapped_column(String(100),nullable=True)
+
+    ownerEmail:Mapped[str]=mapped_column(String(100),nullable=True)
 
     created_at:Mapped[datetime]=mapped_column(
         DateTime(timezone=True),
@@ -37,4 +52,4 @@ class College(Base):
         default=lambda:datetime.now(timezone.utc),
         nullable=False)
 
-    user:Mapped[list["User"]]=relationship("User",back_populates="college")
+    users:Mapped[list["User"]]=relationship("User",back_populates="college")
