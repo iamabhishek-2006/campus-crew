@@ -24,7 +24,7 @@ def generate_token(data:dict):
 
 def verify_token(token:str):
    try:
-    payload=jwt.encode(token,settings.SECRET_KEY,[ALGORITHM])
+    payload=jwt.decode(token,settings.SECRET_KEY,[ALGORITHM])
     return payload  
 
    except jwt.ExpiredSignatureError:

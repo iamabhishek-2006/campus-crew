@@ -3,7 +3,9 @@ from app.models.base import Base
 from datetime import datetime,timezone
 from typing import TYPE_CHECKING
 from sqlalchemy.orm import Mapped,mapped_column ,relationship
-from sqlalchemy import Uuid ,String , DateTime , ForeignKeyConstraint, UniqueConstraint
+from sqlalchemy import Uuid ,String , DateTime , ForeignKeyConstraint, UniqueConstraint , Boolean , Enum
+import sqlalchemy as sa
+from app.models.enums import UserRole
 
 if TYPE_CHECKING:
     from app.models.college import College
@@ -23,6 +25,10 @@ class User(Base):
     email:Mapped[str]=mapped_column(String(100),index=True,nullable=False)
 
     password_hash:Mapped[str]=mapped_column(String,nullable=False)
+
+    role: Mapped["UserRole"] = mapped_column(Enum(UserRole, native_enum=False), nullable=False)   
+    avatar: Mapped[str] = mapped_column(String, nullable=True)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=sa.true())
 
     created_at:Mapped[datetime]=mapped_column(DateTime(timezone=True),default=lambda:datetime.now(timezone.utc),nullable=False)
 

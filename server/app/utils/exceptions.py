@@ -89,7 +89,7 @@ def handle_exception(exc: Exception):
     )    
 
   if isinstance(exc,SQLAlchemyError):
-     print(exc,'fdsjk')
+     print(exc)
      logger.exception(
         f"SQL Alchemy Error -",
         exc_info=exc

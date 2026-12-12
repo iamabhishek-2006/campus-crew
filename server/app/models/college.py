@@ -1,9 +1,11 @@
 from app.models.base import Base
 import uuid
 from sqlalchemy.orm import Mapped ,mapped_column , relationship
-from sqlalchemy import Uuid , String,DateTime , UniqueConstraint
+from sqlalchemy import Uuid , String,DateTime , UniqueConstraint , ForeignKey
 from datetime import datetime,timezone
 from typing import TYPE_CHECKING
+
+from app.models.file import File
 
 if TYPE_CHECKING:
  from app.models.user import User
@@ -13,7 +15,8 @@ class College(Base):
 
     __table_args__=(
        UniqueConstraint("email",name="uq_college_email"),
-       UniqueConstraint("slug",name="uq_college_slug")
+       UniqueConstraint("slug",name="uq_college_slug"),
+       UniqueConstraint("short_name",name="uq_colleges_short_name")
     )
 
     id:Mapped[uuid.UUID]=mapped_column(
@@ -25,6 +28,8 @@ class College(Base):
         String(150),
         nullable=False
     )
+
+    short_name:Mapped[str]=mapped_column(String(25),nullable=False)
     slug:Mapped[str]=mapped_column( String(150),index=True, nullable=False)
 
     email:Mapped[str]=mapped_column(String(100),index=True,nullable=False)
@@ -42,6 +47,12 @@ class College(Base):
     ownerName:Mapped[str]=mapped_column(String(100),nullable=True)
 
     ownerEmail:Mapped[str]=mapped_column(String(100),nullable=True)
+
+    logo_file_id: Mapped[str] = mapped_column(ForeignKey("files.id"), nullable=False)
+    id_proof_file_id: Mapped[str] = mapped_column(ForeignKey("files.id"), nullable=False)
+    
+    logo_file: Mapped["File"] = relationship("File", foreign_keys=[logo_file_id])
+    id_proof_file: Mapped["File"] = relationship("File", foreign_keys=[id_proof_file_id])
 
     created_at:Mapped[datetime]=mapped_column(
         DateTime(timezone=True),

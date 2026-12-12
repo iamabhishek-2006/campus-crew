@@ -2,6 +2,7 @@ from pydantic import BaseModel , Field , EmailStr , HttpUrl , field_validator
 
 class RegisterCollegeSchema(BaseModel):
     collegeName:str=Field(min_length=3,max_length=150)
+    shortName:str=Field(min_length=3,max_length=25)
     collegeEmail:EmailStr
     website:HttpUrl
     phone:str=Field(min_length=10, max_length=15)
@@ -15,6 +16,7 @@ class RegisterCollegeSchema(BaseModel):
 
     @field_validator(
         "collegeName",
+        "shortName",
         "collegeEmail",
         "website",
         "phone",
