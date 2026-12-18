@@ -79,10 +79,11 @@ def handle_exception(exc: Exception):
   if isinstance(exc,IntegrityError):
 
     diagnostic = getattr(exc.orig, "diag", None)
+    print(diagnostic,"1 numbebr")
     constraint_name = getattr(diagnostic, "constraint_name", None)
-
-    message = UNIQUE_CONSTRAINTS.get(constraint_name, "Database Error!")
-
+    print(constraint_name,"2 sec no")
+    message = UNIQUE_CONSTRAINTS.get(constraint_name, "Unique constraint Error!")
+    print(message,"sss")
     raise HTTPException(
       status_code=409,
       detail=message

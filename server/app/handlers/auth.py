@@ -103,7 +103,6 @@ async def register_college_handler(
 def signin_handler(db:DbSession,body:SignInSchema):
   try:
     user=db.scalar(select(User).where(User.email ==body.email))
-
     if not user:
        raise HTTPException(
           status_code=401,
@@ -133,7 +132,14 @@ def signin_handler(db:DbSession,body:SignInSchema):
     handle_exception(exc)
 
 def me(db:DbSession,user:User=Depends(get_current_user)):
-   college=db.scalar(select(College).options(load_only(College.name,College.short_name),joinedload(College.logo_file).load_only(File.url)).where(College.id == User.college_id))
+   college=db.scalar(
+      select(College)
+      .options(
+         load_only(College.name,College.short_name),
+         joinedload(College.logo_file).load_only(File.url)
+        )
+        .where(College.id == user.college_id)
+    )
    return {
       "success":True,
       "user":{
@@ -143,6 +149,7 @@ def me(db:DbSession,user:User=Depends(get_current_user)):
           "role": user.role,
           "is_active":user.is_active,
           "avatar":user.avatar,
+          "college_id":user.college_id,
           "college":{
               "id": college.id,
               "name": college.name,

@@ -8,7 +8,7 @@ from alembic import context
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
-from app.models import Base , College, User, File
+from app.models import Base , College, User, File, Student, Teacher, Course, Department
 from app.config.settings import settings
 
 # Interpret the config file for Python logging.

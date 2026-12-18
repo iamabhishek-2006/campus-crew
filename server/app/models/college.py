@@ -5,10 +5,11 @@ from sqlalchemy import Uuid , String,DateTime , UniqueConstraint , ForeignKey
 from datetime import datetime,timezone
 from typing import TYPE_CHECKING
 
+
 from app.models.file import File
 
 if TYPE_CHECKING:
- from app.models.user import User
+ from app.models import User , Student, Teacher, Department ,Course
 
 class College(Base):  
     __tablename__ = "colleges"
@@ -18,6 +19,7 @@ class College(Base):
        UniqueConstraint("slug",name="uq_college_slug"),
        UniqueConstraint("short_name",name="uq_colleges_short_name")
     )
+
 
     id:Mapped[uuid.UUID]=mapped_column(
         Uuid(as_uuid=True),
@@ -64,3 +66,9 @@ class College(Base):
         nullable=False)
 
     users:Mapped[list["User"]]=relationship("User",back_populates="college")
+    students:Mapped[list["Student"]]=relationship("Student",back_populates="college")
+    departments:Mapped[list["Department"]]=relationship("Department",back_populates="college")
+    teachers:Mapped[list["Teacher"]]=relationship("Teacher",back_populates="college")
+
+    courses:Mapped[list["Course"]]=relationship("Course",back_populates="college")
+    
