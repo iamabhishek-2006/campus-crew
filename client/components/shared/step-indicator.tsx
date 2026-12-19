@@ -9,13 +9,13 @@ export function StepIndicator({ steps, current }: { steps: Step[]; current: numb
   return (
     <ol className="flex items-center gap-2">
       {steps.map((step, i) => {
-        console.log(step,'step');
-        console.log(i,'i number value');
+        // console.log(step,'step');
+        // console.log(i,'i number value');
         const index = i + 1;
-        console.log(index);
-        console.log(current,'current value');
+        // console.log(index);
+        // console.log(current,'current value');
         const state = index < current ? "done" : index === current ? "active" : "upcoming";
-        console.log(state,'state');
+        // console.log(state,'state');
         return (
           <li
             key={step.label}

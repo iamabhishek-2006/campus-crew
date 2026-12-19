@@ -35,39 +35,30 @@ export default function RegisterCollegePage() {
       mode: "all",
       resolver: zodResolver(registerCollegeSchema),
       defaultValues: {
-        // collegeName: "MIT",
-        // collegeEmail: "admin@mit.edu",
-        // website: "https://mit.edu",
-        // phone: "1234567890",
-        // address: "123 Campus Drive",
-        // city: "Austin",
-        // state: "Texas",
+        collegeName: "MIT",
+        shortName: "",
+        collegeEmail: "admin@mit.edu",
+        website: "https://mit.edu",
+        phone: "1234567890",
+        address: "123 Campus Drive",
+        city: "Austin",
+        state: "Texas",
 
-        // ownerName: "Abhishek",
-        // ownerEmail: "abhishek@gmail.com",
-        // password: "@1234567",
-        // confirmPassword: "@1234567",
-        collegeName: "",
-        collegeEmail: "",
-        website: "",
-        phone: "",
-        address: "",
-        city: "",
-        state: "",
-
-        ownerName: "",
-        ownerEmail: "",
-        password: "",
-        confirmPassword: "",
+        ownerName: "Abhishek",
+        ownerEmail: "abhishek@gmail.com",
+        password: "@1234567",
+        confirmPassword: "@1234567"
       },
     });
 
   const errors = formState.errors;
+  const loading=formState.isSubmitting;
 
   const onSubmit = async (data: registerCollegeTypes) => {
     const formData = new FormData();
 
     formData.append("collegeName", data.collegeName);
+    formData.append("shortName", data.shortName);
     formData.append("collegeEmail", data.collegeEmail);
     formData.append("website", data.website);
     formData.append("phone", data.phone);
@@ -91,7 +82,7 @@ export default function RegisterCollegePage() {
     );
 
     const json = await response.json();
-
+    
     if (!json.success) {
       if (json.errors && Object.entries(json.errors)[0]) {
         const [field, message] = Object.entries(json.errors)[0];
@@ -114,7 +105,7 @@ export default function RegisterCollegePage() {
     toast.add({
       type: "success",
       title: json.message || "College register successfully!",
-      description: "Use your email & password for singin",
+      description: `Use owner email (${getValues().ownerEmail}) to signin`,
     });
     router.push("/signin");
    } catch (error) {
@@ -175,6 +166,7 @@ export default function RegisterCollegePage() {
               getValues={getValues}
               errors={errors}
               next={handleSubmit(next)}
+              loading={loading}
               back={back}
             />
           )}

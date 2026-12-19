@@ -1,12 +1,12 @@
 import { Button } from '@/components/ui/button';
-import { ArrowLeft, ArrowRight, File, UploadCloud, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, File, LoaderCircle, UploadCloud, X } from 'lucide-react';
 import React, { useRef } from 'react'
 import { FieldErrors, UseFormGetValues, UseFormSetValue, UseFormTrigger } from 'react-hook-form';
 import Image from 'next/image';
 import { registerCollegeTypes } from '@/app/schemas/register-college';
 
 
-const CollegeMedia = ({trigger,setValue,getValues,errors,next,back}:{trigger:UseFormTrigger<registerCollegeTypes>,setValue:UseFormSetValue<registerCollegeTypes>,getValues:UseFormGetValues<registerCollegeTypes>,errors:FieldErrors<registerCollegeTypes>,next:()=>void;back:()=>void}) => {
+const CollegeMedia = ({trigger,setValue,getValues,errors,next,back,loading}:{trigger:UseFormTrigger<registerCollegeTypes>,setValue:UseFormSetValue<registerCollegeTypes>,getValues:UseFormGetValues<registerCollegeTypes>,errors:FieldErrors<registerCollegeTypes>,next:()=>void;back:()=>void,loading:boolean}) => {
 
   const isValid=async()=>{
     const isValid = await trigger(["collegeLogo", "collegeIDProof"]);
@@ -50,11 +50,12 @@ const CollegeMedia = ({trigger,setValue,getValues,errors,next,back}:{trigger:Use
           <ArrowLeft className="size-4" /> Back
         </Button>
         <Button
+          disabled={loading}
           size="lg"
           onClick={next}
           className="gap-1.5 text-primary-foreground"
         >
-          Submit for review <ArrowRight className="size-4" />
+          Submit for review {loading?<LoaderCircle className='animate-spin'/>:<ArrowRight className="size-4" />}
         </Button>
       </div>
     </section>
@@ -82,8 +83,8 @@ function UploadTile({ label, hint,setValue,value,name ,errors}: { label: string;
     } onClick={()=>!value && inputRef.current?.click()}>
       {value ?
        <> {previewURL ?
-        (<Image src={URL.createObjectURL(value)} alt={label} height={128} width={128} />) 
-        :(<File className="size-11 text-muted-foreground"/> )} 
+        (<Image src={URL.createObjectURL(value)} alt={label} height={128} width={128}    style={{ width: "128px", height: "auto" , objectFit: "cover" }} />) 
+        :(<File className="size-11 text-muted-foreground"/> )}    
       <span className='text-body-sm font-medium '>{value.name}</span>
 
         <Button value="ghost" className="cursor-pointer absolute right-2 top-2" 

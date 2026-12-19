@@ -1,24 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  FieldErrors,
-  UseFormGetValues,
-  UseFormRegister,
-  UseFormSetError,
-  UseFormTrigger,
-} from "react-hook-form";
+import { FieldErrors, UseFormGetValues, UseFormRegister, UseFormSetError, UseFormTrigger} from "react-hook-form";
 import { registerCollegeTypes } from "../../schemas/register-college";
 import InputField from "./InputField";
 
-const OwnerDetails = ({
-  register,
-  trigger,
-  errors,
-  setError,
-  getValues,
-  next,
-  back,
+const OwnerDetails = ({ register, trigger, errors, setError, getValues, next, back,
 }: {
   register: UseFormRegister<registerCollegeTypes>;
   trigger: UseFormTrigger<registerCollegeTypes>;
@@ -29,12 +16,7 @@ const OwnerDetails = ({
   back: () => void;
 }) => {
   const isValid = async () => {
-    const isValid = await trigger([
-      "ownerName",
-      "ownerEmail",
-      "password",
-      "confirmPassword",
-    ]);
+    const isValid = await trigger([ "ownerName", "ownerEmail", "password", "confirmPassword"]);
     if (!isValid) return;
 
     const password = getValues("password");
@@ -67,7 +49,7 @@ const OwnerDetails = ({
           <InputField
             type="password"
             id="full-name"
-            placeholder="Dr. Elena Marsh"
+            placeholder="Enter owner name"
             register={register}
             errors={errors}
             name="ownerName"
@@ -78,15 +60,19 @@ const OwnerDetails = ({
           <InputField
             type="password"
             id="owner-email"
-            placeholder="elena.marsh@meridian.edu"
+            placeholder="Enter owner email"
             register={register}
             errors={errors}
             name="ownerEmail"
           />
+          <p className="text-xs text-gray-500">
+            This email will be used for singin.
+          </p>
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="password">Password</Label>
           <InputField
+            type="password"
             id="password"
             placeholder="**********"
             register={register}
@@ -97,6 +83,7 @@ const OwnerDetails = ({
         <div className="space-y-1.5">
           <Label htmlFor="confirm-password">Confirm password</Label>
           <InputField
+            type="password"
             id="confirm-password"
             placeholder="**********"
             register={register}

@@ -38,6 +38,18 @@ const CollegeInfo=({register,trigger,errors,next}:{register:UseFormRegister<regi
               errors={errors}
             />
           </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="short-name">College short name</Label>
+            <InputField
+              id="short-name"
+              placeholder="MSC"
+              name="shortName"
+              register={register}
+              errors={errors}
+            />
+          </div>
+
           <div className="space-y-1.5">
             <Label htmlFor="college-email">College email</Label>
             <InputField
@@ -68,7 +80,7 @@ const CollegeInfo=({register,trigger,errors,next}:{register:UseFormRegister<regi
               errors={errors}
             />
           </div>
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="address">Address</Label>
             <InputField
               id="address"
@@ -82,7 +94,7 @@ const CollegeInfo=({register,trigger,errors,next}:{register:UseFormRegister<regi
             <Label htmlFor="city">City</Label>
             <InputField
               id="city"
-              placeholder="Austin"
+              placeholder="enter city name"
               register={register}
               name="city"
               errors={errors}
@@ -92,7 +104,7 @@ const CollegeInfo=({register,trigger,errors,next}:{register:UseFormRegister<regi
             <Label htmlFor="state">State</Label>
             <InputField
               id="state"
-              placeholder="Texas"
+              placeholder="enter state name"
               register={register}
               name="state"
               errors={errors}

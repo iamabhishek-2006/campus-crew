@@ -4,25 +4,22 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-
 import { FcGoogle } from "react-icons/fc";
 import { AuthRegistryPanel } from "@/components/shared/auth-registery-panel";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { signInSchema } from "../schemas/signin";
 import type { ISignInData } from "../schemas/signin";
 import { useForm } from "react-hook-form";
-// import InputField from "../_components/InputField";
 import InputField from "./_components/InputField";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "@/components/ui/toast";
+import { useState } from "react";
 
 export default function SignInPage() {
 const router = useRouter();
 const params = useSearchParams();
-  // const {register,trigger,formState,handleSubmit} =useForm<signInCollegeTypes>({mode:"all",resolver:zodResolver(signInCollegeSchema),defaultValues:{
-  //   collegeEmail:"",
-  //   password_hash:""
-  // }})
+const loading=useState(false)
+  
 const { handleSubmit, register, formState } = useForm<ISignInData>({
   mode: "all",
   resolver: zodResolver(signInSchema),
@@ -32,12 +29,6 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
   },
 });
   const errors=formState.errors;
-
-  // const isValid=async()=>{
-  //   const isValid=await trigger(["collegeEmail","password_hash"]);
-  //   if (!isValid) return;
-  // }
-
   const onSubmit = async (data: ISignInData) => {
     try {
       console.log("Api hit successfully");
@@ -51,8 +42,8 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
           body: JSON.stringify(data),
         },
       );
-      const jsonData = await response.json();
 
+      const jsonData = await response.json();
       if (!jsonData.success || !jsonData.data.access_token) {
         toast.add({
           type: "error",
@@ -60,8 +51,9 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
         });
         return;
       }
-
-      const token = jsonData.access_token;
+      console.log(jsonData,"json data");
+      const token = jsonData.data.access_token;
+      console.log(token,"token");
       localStorage.setItem("token", token);
 
       toast.add({
@@ -72,7 +64,7 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
 
     } catch (error) {
       console.log(error,"error");
-     toast.add({
+      toast.add({
        type: "error",
        description: "Something went wrong!",
      });
@@ -107,22 +99,20 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
             <Separator className="flex-1" />
           </div>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+          <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-4"
+          >
             <div className="space-y-1.5">
-              <Label htmlFor="email">College email</Label>
+              <Label htmlFor="email">Email</Label>
               <InputField
                 id="email"
                 type="email"
-                placeholder="you@college.edu"
+                placeholder="you@gmail.edu"
                 name="email"
                 register={register}
                 errors={errors}
               />
-              {/* {errors.collegeEmail && (
-                <p className="text-red-600 text-sm">
-                  {errors.collegeEmail.message}
-                </p>
-              )} */}
             </div>
 
             <div className="space-y-1.5">
@@ -135,11 +125,6 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
                 register={register}
                 errors={errors}
               />
-              {/* {errors.password_hash && (
-                <p className="text-red-600 text-sm">
-                  {errors.password_hash.message}
-                </p>
-              )} */}
             </div>
 
             <div className="flex items-center justify-end">
@@ -164,11 +149,9 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
             <Button
               type="submit"
               size="lg"
-              // onClick={isValid}
               className="w-full text-primary-foreground"
             >
-              <Link href="/about">signIn</Link>
-              {/* <Link href="/about">about</Link> */}
+             {loading? "SignIn":"loading..."}
             </Button>
           </form>
 

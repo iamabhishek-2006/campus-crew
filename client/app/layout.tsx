@@ -24,9 +24,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      {/* <body className="min-h-full flex flex-col">{children}</body> */}
-      <body className="h-full overflow-hidden flex flex-col">{children}</body>
-      <Toaster />
+      <body className="min-h-screen flex flex-col">
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }
