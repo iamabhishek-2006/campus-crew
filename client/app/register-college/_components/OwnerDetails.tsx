@@ -47,23 +47,23 @@ const OwnerDetails = ({ register, trigger, errors, setError, getValues, next, ba
         <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="full-name">Full name</Label>
           <InputField
-            type="password"
+            // type="password"
             id="full-name"
+            name="ownerName"
             placeholder="Enter owner name"
             register={register}
             errors={errors}
-            name="ownerName"
           />
         </div>
         <div className="space-y-1.5 sm:col-span-2">
           <Label htmlFor="owner-email">Email</Label>
           <InputField
-            type="password"
+            // type="password"
             id="owner-email"
             placeholder="Enter owner email"
+            name="ownerEmail"
             register={register}
             errors={errors}
-            name="ownerEmail"
           />
           <p className="text-xs text-gray-500">
             This email will be used for singin.

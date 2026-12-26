@@ -18,7 +18,6 @@ import { useState } from "react";
 export default function SignInPage() {
 const router = useRouter();
 const params = useSearchParams();
-const loading=useState(false)
   
 const { handleSubmit, register, formState } = useForm<ISignInData>({
   mode: "all",
@@ -53,7 +52,6 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
       }
       console.log(jsonData,"json data");
       const token = jsonData.data.access_token;
-      console.log(token,"token");
       localStorage.setItem("token", token);
 
       toast.add({
@@ -151,7 +149,7 @@ const { handleSubmit, register, formState } = useForm<ISignInData>({
               size="lg"
               className="w-full text-primary-foreground"
             >
-             {loading? "SignIn":"loading..."}
+             Sign In
             </Button>
           </form>
 

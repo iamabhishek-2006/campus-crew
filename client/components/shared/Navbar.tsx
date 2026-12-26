@@ -1,6 +1,7 @@
 import { useAppStore } from "@/stores/app.store";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Menu } from "lucide-react";
+import { fallbackText } from "@/lib/utils";
 
 const Navbar = () => {
   const { user, setSidebar } = useAppStore();
@@ -22,7 +23,8 @@ const Navbar = () => {
       <div className="flex gap-2 items-center cursor-pointer">
         <Avatar>
           <AvatarImage src={user?.avatar || ""} />
-          <AvatarFallback>{user?.name[0].toUpperCase()}</AvatarFallback>
+          {/* <AvatarFallback>{user?.name[0].toUpperCase()}</AvatarFallback> */}
+          <AvatarFallback>{fallbackText(user?.college.name)}</AvatarFallback>
         </Avatar>
         <div className="hidden sm:block">
           <p className="font-semibold text-sm">{user.name}</p>

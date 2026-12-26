@@ -35,19 +35,19 @@ export default function RegisterCollegePage() {
       mode: "all",
       resolver: zodResolver(registerCollegeSchema),
       defaultValues: {
-        collegeName: "MIT",
+        collegeName: "",
         shortName: "",
-        collegeEmail: "admin@mit.edu",
-        website: "https://mit.edu",
-        phone: "1234567890",
-        address: "123 Campus Drive",
-        city: "Austin",
-        state: "Texas",
+        collegeEmail: "",
+        website: "",
+        phone: "",
+        address: "",
+        city: "",
+        state: "",
 
-        ownerName: "Abhishek",
-        ownerEmail: "abhishek@gmail.com",
-        password: "@1234567",
-        confirmPassword: "@1234567"
+        ownerName: "",
+        ownerEmail: "",
+        password: "",
+        confirmPassword: ""
       },
     });
 
@@ -80,13 +80,10 @@ export default function RegisterCollegePage() {
         body: formData,
       },
     );
-
     const json = await response.json();
-    
     if (!json.success) {
       if (json.errors && Object.entries(json.errors)[0]) {
         const [field, message] = Object.entries(json.errors)[0];
-
         toast.add({
           type: "error",
           title: field,
@@ -109,7 +106,7 @@ export default function RegisterCollegePage() {
     });
     router.push("/signin");
    } catch (error) {
-     console.log(error);
+     console.log(error,"error");
      toast.add({
        type: "error",
        description: "Someting went wrong!",
@@ -165,7 +162,7 @@ export default function RegisterCollegePage() {
               setValue={setValue}
               getValues={getValues}
               errors={errors}
-              next={handleSubmit(next)}
+              next={handleSubmit(onSubmit)}
               loading={loading}
               back={back}
             />

@@ -27,30 +27,21 @@ const basicCampusRoutes = {
 export const sidebarConfig = {
   Owner: [
     mainRoutes,
-    {
-      title: "Campus",
-      items: [
-        ...basicCampusRoutes.items,
-        { label: "Students", href: "/dashboard/students", icon: Users },
-        {
-          label: "Teachers",
-          href: "/dashboard/teachers",
-          icon: GraduationCap,
-        },
-      ],
-    },
+    basicCampusRoutes,
     {
       title: "Management",
       items: [
+        { label: "Students", href: "/dashboard/students", icon: Users },
         {
-          label: "College Profile",
-          href: "/dashboard/college/profile",
-          icon: Building,
+          label: "Teachers",  href: "/dashboard/teachers", icon: GraduationCap},
+   
+        { label: "Courses", href: "/dashboard/courses", icon: GraduationCap },
+        {
+          label: "Deparatments", href: "/dashboard/departments", icon: Building,
         },
-        {
-          label: "College Settings",
-          href: "/dashboard/college/settings",
-          icon: Settings,
+        { label: "College Profile", href: "/dashboard/college/profile", icon: Building,
+        },
+        {  label: "College Settings",  href: "/dashboard/college/settings",  icon: Settings,
         },
       ],
     },
@@ -59,10 +50,11 @@ export const sidebarConfig = {
 
   Teacher: [
     mainRoutes,
-    {
-      title: "Campus",
-      items: [...basicCampusRoutes.items],
-    },
+    // {
+    //   title: "Campus",
+    //   items: [...basicCampusRoutes.items],
+    // },
+    basicCampusRoutes,
     {
       title: "Teaching",
       items: [
@@ -79,10 +71,11 @@ export const sidebarConfig = {
 
   Student: [
     mainRoutes,
-    {
-      title: "Campus",
-      items: [...basicCampusRoutes.items],
-    },
+    // {
+    //   title: "Campus",
+    //   items: [...basicCampusRoutes.items],
+    // },
+    basicCampusRoutes,
     {
       title: "Learning",
       items: [
