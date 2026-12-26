@@ -73,7 +73,6 @@ async def register_college_handler(
             logo_file_id=logoFile.id,
             id_proof_file_id=idProofFile.id
           )
-
         db.add(college)
         db.flush()
         
@@ -86,7 +85,6 @@ async def register_college_handler(
             college_id=college.id,
             role=UserRole.Owner
         )
-
         db.add(user)
         db.commit()
         

@@ -19,9 +19,7 @@ def request_validation_error(request:Request,exc:Exception):
     for err in exc.errors():
         error_type=err["type"]
         field=err["loc"][-1]
-        print(field,"field value")
         title_field=too_title_case(field)
-        print(title_field,"title value")
 
         if error_type=="missing":
             message=f"{title_field} is requried"
@@ -43,7 +41,6 @@ def request_validation_error(request:Request,exc:Exception):
         "message":"Validation error",
         "errors":errors
     })
-
 
 def http_exception_handler(req: Request, exc: Exception):
   return JSONResponse(
@@ -79,18 +76,19 @@ def handle_exception(exc: Exception):
   if isinstance(exc,IntegrityError):
 
     diagnostic = getattr(exc.orig, "diag", None)
-    print(diagnostic,"1 numbebr")
+    print(diagnostic)
     constraint_name = getattr(diagnostic, "constraint_name", None)
-    print(constraint_name,"2 sec no")
+    print(constraint_name)
     message = UNIQUE_CONSTRAINTS.get(constraint_name, "Unique constraint Error!")
-    print(message,"sss")
+    print(message)
+
     raise HTTPException(
       status_code=409,
       detail=message
     )    
 
   if isinstance(exc,SQLAlchemyError):
-     print(exc)
+     print(exc,"abhi")
      logger.exception(
         f"SQL Alchemy Error -",
         exc_info=exc

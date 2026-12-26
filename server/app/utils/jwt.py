@@ -45,7 +45,6 @@ def verify_token(token:str):
          exc_info=exc
       )
 
-       
       raise HTTPException(
            status_code=401,
            detail="Invalid authentication token"
